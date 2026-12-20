@@ -6,6 +6,7 @@ alias newssh='vi ~/.ssh/config'
 # else per-OS colored ls. eza's -t/-s/-S/-m mean different things, hence the split.
 alias la='ls -a'
 alias lla='ls -hla'
+alias lsg='ls | grep -i'
 if command -v eza >/dev/null 2>&1; then
   alias l='eza --group-directories-first --icons=auto --no-quotes'
   alias ll='ls -a -g --git'
@@ -78,6 +79,9 @@ alias port='sudo lsof -i -P -n | grep'
 alias speedtest-cli='curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python3 -'
 alias myip='dig +short -4 myip.opendns.com A @resolver1.opendns.com'
 alias myip6='dig +short -6 myip.opendns.com AAAA @resolver1.opendns.com'
+if [[ "$OSTYPE" == darwin* ]]; then
+  alias flush-dns='sudo dscacheutil -flushcache && sudo killall -HUP mDNSResponder'
+fi
 
 #alias menureset='killall -KILL SystemUIServer'
 #alias ql='qlmanage -p 2>/dev/null'
